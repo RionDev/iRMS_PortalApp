@@ -6,7 +6,7 @@
 
 - 로그인/회원가입 (common에서 제공)
 - 앱 목록 카드 표시 및 진입
-- 첫 화면 앱 카드 아래 공지사항 게시판(`components/NoticeBoard`) — 나에게 온 공지사항·업데이트 내용 전체(BE notice-service `GET /api/notice/me/board`, 로그인만). 글쓰기는 관리자 앱 "공지". 헤더 벨의 "전체 보기"가 여기(`/#notices`)로 온다
+- 첫 화면 오른쪽 위 공지사항 · 아래 업데이트 게시판(`components/NoticeBoard`, 왼쪽은 앱 카드) — 나에게 온 공지사항·업데이트 내용 전체(BE notice-service `GET /api/notice/me/board`, 로그인만). 글쓰기는 관리자 앱 "공지". 헤더 벨의 "전체 보기"가 여기(`/#notices`)로 온다
 
 ## 공통 규칙
 

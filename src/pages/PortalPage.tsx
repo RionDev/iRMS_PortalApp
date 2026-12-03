@@ -148,24 +148,25 @@ export function PortalPage() {
   };
 
   return (
-    <AppLayout appName="Portal" hideSidebar version={__APP_VERSION__}>
+    <AppLayout appName="Portal" hideSidebar version={__APP_VERSION__} contentMaxWidth="1500px">
+      {/* 왼쪽 앱 버튼, 오른쪽 위 공지사항 · 아래 업데이트 */}
       <div
         style={{
           display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
           gap: "48px",
-          paddingTop: "40px",
+          alignItems: "flex-start",
+          justifyContent: "center",
+          paddingTop: "24px",
+          flexWrap: "wrap",
         }}
       >
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: `repeat(${Math.min(visibleApps.length, 4)}, 180px)`,
-            justifyContent: "center",
-            alignContent: "start",
-            columnGap: "100px",
-            rowGap: "40px",
+            // 카드 폭은 padding 포함으로 정해지므로 열 폭은 카드에 맞춘다 (180px 로 두면 겹친다)
+            gridTemplateColumns: `repeat(${Math.max(1, Math.min(visibleApps.length, 3))}, max-content)`,
+            columnGap: "24px",
+            rowGap: "24px",
           }}
         >
           {visibleApps.map((app) => (
@@ -186,7 +187,10 @@ export function PortalPage() {
             </a>
           ))}
         </div>
-        <NoticeBoard />
+        <div id="notices" style={{ display: "flex", flexDirection: "column", gap: "24px", width: "560px", maxWidth: "100%" }}>
+          <NoticeBoard kind={2} title="공지사항" />
+          <NoticeBoard kind={1} title="업데이트" />
+        </div>
       </div>
     </AppLayout>
   );
