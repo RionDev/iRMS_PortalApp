@@ -31,7 +31,7 @@ const renderBoxedIcon = (paths: ReactNode) => (color: string) => (
 const apps: PortalApp[] = [
   {
     title: "샘플",
-    description: "샘플 조회 · 관리",
+    description: "샘플 조회 · 통계",
     href: "/sample/",
     renderIcon: renderBoxedIcon(
       <>
@@ -84,18 +84,6 @@ const apps: PortalApp[] = [
         <rect x="2" y="14" width="20" height="8" rx="2" ry="2" />
         <line x1="6" y1="6" x2="6.01" y2="6" />
         <line x1="6" y1="18" x2="6.01" y2="18" />
-      </>,
-    ),
-  },
-  {
-    title: "통계",
-    description: "서비스 통계 조회",
-    href: "/statistics/",
-    renderIcon: renderBoxedIcon(
-      <>
-        <line x1="18" y1="20" x2="18" y2="10" />
-        <line x1="12" y1="20" x2="12" y2="4" />
-        <line x1="6" y1="20" x2="6" y2="14" />
       </>,
     ),
   },
