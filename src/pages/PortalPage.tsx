@@ -1,4 +1,5 @@
 import { AppLayout } from "@common/components/AppLayout";
+import type { GuideConfig } from "@common/components/GuideTour";
 import { useAppsStore } from "@common/stores/appsStore";
 import { useThemeStore } from "@common/stores/themeStore";
 import { hasAppAccess } from "@common/utils/appPath";
@@ -123,6 +124,16 @@ const apps: PortalApp[] = [
   },
 ];
 
+const PORTAL_GUIDE: GuideConfig = {
+  id: "portal/home",
+  withHeader: true,
+  steps: [
+    { target: "portal-apps", title: "앱 버튼", body: "내 권한으로 쓸 수 있는 앱만 보입니다. 누르면 그 앱으로 들어갑니다. 안 보이는 앱이 필요하면 관리자에게 권한을 요청하세요." },
+    { target: "portal-notices", title: "공지사항", body: "나에게 온 공지입니다. 굵은 글씨는 아직 안 읽은 글이고, 누르면 본문이 열립니다." },
+    { target: "portal-updates", title: "업데이트", body: "내가 쓰는 앱에서 바뀐 점입니다. 앱 칸에서 어느 앱 이야기인지 봅니다." },
+  ],
+};
+
 export function PortalPage() {
   const { theme } = useThemeStore();
   const { apps: accessibleApps } = useAppsStore();
@@ -148,7 +159,7 @@ export function PortalPage() {
   };
 
   return (
-    <AppLayout appName="Portal" hideSidebar version={__APP_VERSION__} contentMaxWidth="1500px">
+    <AppLayout appName="Portal" hideSidebar version={__APP_VERSION__} contentMaxWidth="1500px" guide={PORTAL_GUIDE}>
       {/* 왼쪽 앱 버튼, 오른쪽 위 공지사항 · 아래 업데이트 */}
       <div
         style={{
@@ -161,6 +172,7 @@ export function PortalPage() {
         }}
       >
         <div
+          data-guide="portal-apps"
           style={{
             display: "grid",
             // 카드 폭은 padding 포함으로 정해지므로 열 폭은 카드에 맞춘다 (180px 로 두면 겹친다)
@@ -188,8 +200,12 @@ export function PortalPage() {
           ))}
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: "24px", width: "560px", maxWidth: "100%" }}>
-          <NoticeBoard kind={2} title="공지사항" />
-          <NoticeBoard kind={1} title="업데이트" />
+          <div data-guide="portal-notices">
+            <NoticeBoard kind={2} title="공지사항" />
+          </div>
+          <div data-guide="portal-updates">
+            <NoticeBoard kind={1} title="업데이트" />
+          </div>
         </div>
       </div>
     </AppLayout>
