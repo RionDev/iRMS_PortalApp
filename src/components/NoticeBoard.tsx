@@ -1,20 +1,16 @@
-import { AppLayout } from "@common/components/AppLayout";
-import { BaseTable, TABLE_ROW_H, TABLE_THEAD_H, type TableColumn } from "@common/components/BaseTable";
+import { BaseTable, type TableColumn } from "@common/components/BaseTable";
 import { NoticeDetailModal } from "@common/components/NoticeDetailModal";
 import { Pagination } from "@common/components/Pagination";
 import { TableBlock } from "@common/components/TableBlock";
 import { TableEmptyState } from "@common/components/TableEmptyState";
-import { LAYOUT, useFixedPageSize } from "@common/hooks/useFixedPageSize";
 import { usePagedNav } from "@common/hooks/usePagedNav";
 import { getBoard, getNoticeDetail, markRead } from "@common/services/notificationService";
 import { useThemeStore } from "@common/stores/themeStore";
 import type { BoardItem, NoticeDetail } from "@common/types/notification";
 import { useCallback, useMemo, useState } from "react";
 
-const TABLEBLOCK_PAD_Y = 32;
-const TOOLBAR_H = 40;
-const OVERHEAD =
-  LAYOUT.HEADER_H + LAYOUT.FOOTER_H + LAYOUT.MAIN_PAD_Y + TOOLBAR_H + TABLEBLOCK_PAD_Y + TABLE_THEAD_H + LAYOUT.PAGINATION_H;
+/** 포털 첫 화면에 들어가므로 한 페이지 줄 수를 고정한다 */
+const PAGE_SIZE = 8;
 
 /** undefined=전체, 2=공지사항, 1=업데이트 내용 */
 const FILTERS: ReadonlyArray<{ kind: number | undefined; label: string }> = [
@@ -23,8 +19,8 @@ const FILTERS: ReadonlyArray<{ kind: number | undefined; label: string }> = [
   { kind: 1, label: "업데이트 내용" },
 ];
 
-/** 공지사항 게시판 — 나에게 온 공지사항·업데이트 내용 전체(기간 제한 없음). 벨의 "전체 보기"가 여기로 온다 */
-export function NoticeBoardPage() {
+/** 포털 첫 화면 공지사항 게시판 — 나에게 온 공지사항·업데이트 내용 전체(기간 제한 없음). 글쓰기는 관리자 앱 "공지" */
+export function NoticeBoard() {
   const { theme } = useThemeStore();
   const [kind, setKind] = useState<number | undefined>(undefined);
   const [detail, setDetail] = useState<NoticeDetail | null>(null);
@@ -32,12 +28,11 @@ export function NoticeBoardPage() {
   // 이 화면에서 읽은 글 — 목록을 다시 받지 않고 굵은 글씨만 푼다
   const [readHere, setReadHere] = useState<Set<number>>(new Set());
 
-  const pageSize = useFixedPageSize({ overhead: OVERHEAD, rowHeight: TABLE_ROW_H });
   const fetcher = useCallback(
     (cursor: string | undefined, snapshotIdx: number | undefined, size: number) => getBoard(kind, cursor, snapshotIdx, size),
     [kind],
   );
-  const nav = usePagedNav<BoardItem>({ fetcher, size: pageSize, deps: [kind] });
+  const nav = usePagedNav<BoardItem>({ fetcher, size: PAGE_SIZE, deps: [kind] });
 
   const open = (item: BoardItem) => {
     if (!item.read && !readHere.has(item.idx)) {
@@ -74,33 +69,32 @@ export function NoticeBoardPage() {
   });
 
   return (
-    <AppLayout title="공지사항" appName="Portal" hideSidebar version={__APP_VERSION__} contentMaxWidth="1400px">
-      <div style={{ display: "flex", flexDirection: "column", flex: 1, minWidth: 0 }}>
-        <div style={{ display: "flex", gap: "8px", marginBottom: "8px", height: "32px", flexShrink: 0 }}>
-          {FILTERS.map((f) => (
-            <button key={f.label} type="button" style={tab(kind === f.kind)} onClick={() => setKind(f.kind)}>
-              {f.label}
-            </button>
-          ))}
-        </div>
-        <TableBlock>
-          <BaseTable items={nav.items} columns={columns} rowKey={(n) => n.idx} onRowClick={open} />
-          {nav.loading && <TableEmptyState>로딩 중...</TableEmptyState>}
-          {!nav.loading && nav.items.length === 0 && <TableEmptyState>받은 글이 없습니다.</TableEmptyState>}
-          <div style={{ marginTop: "auto" }}>
-            <Pagination
-              page={nav.page}
-              totalPages={nav.totalPages}
-              total={nav.total}
-              hasPrev={nav.hasPrev}
-              hasNext={nav.hasNext}
-              onPrev={nav.prev}
-              onNext={nav.next}
-              loading={nav.loading}
-            />
-          </div>
-        </TableBlock>
+    <section id="notices" style={{ width: "100%", maxWidth: "1078px", display: "flex", flexDirection: "column" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "8px" }}>
+        <h2 style={{ margin: "0 12px 0 0", fontSize: theme.fontSize.lg, color: theme.colors.text }}>공지사항</h2>
+        {FILTERS.map((f) => (
+          <button key={f.label} type="button" style={tab(kind === f.kind)} onClick={() => setKind(f.kind)}>
+            {f.label}
+          </button>
+        ))}
       </div>
+      <TableBlock>
+        <BaseTable items={nav.items} columns={columns} rowKey={(n) => n.idx} onRowClick={open} />
+        {nav.loading && nav.items.length === 0 && <TableEmptyState>로딩 중...</TableEmptyState>}
+        {!nav.loading && nav.items.length === 0 && <TableEmptyState>받은 글이 없습니다.</TableEmptyState>}
+        <div style={{ marginTop: "auto" }}>
+          <Pagination
+            page={nav.page}
+            totalPages={nav.totalPages}
+            total={nav.total}
+            hasPrev={nav.hasPrev}
+            hasNext={nav.hasNext}
+            onPrev={nav.prev}
+            onNext={nav.next}
+            loading={nav.loading}
+          />
+        </div>
+      </TableBlock>
       <NoticeDetailModal
         detail={detail}
         missing={missing}
@@ -109,6 +103,6 @@ export function NoticeBoardPage() {
           setMissing(false);
         }}
       />
-    </AppLayout>
+    </section>
   );
 }

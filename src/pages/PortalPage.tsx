@@ -3,6 +3,7 @@ import { useAppsStore } from "@common/stores/appsStore";
 import { useThemeStore } from "@common/stores/themeStore";
 import { hasAppAccess } from "@common/utils/appPath";
 import type { CSSProperties, ReactNode } from "react";
+import { NoticeBoard } from "../components/NoticeBoard";
 
 interface PortalApp {
   title: string;
@@ -153,8 +154,8 @@ export function PortalPage() {
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          justifyContent: "center",
-          minHeight: "calc(100vh - 200px)",
+          gap: "48px",
+          paddingTop: "40px",
         }}
       >
         <div
@@ -185,6 +186,7 @@ export function PortalPage() {
             </a>
           ))}
         </div>
+        <NoticeBoard />
       </div>
     </AppLayout>
   );
