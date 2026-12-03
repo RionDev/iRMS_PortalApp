@@ -126,7 +126,6 @@ const apps: PortalApp[] = [
 
 const PORTAL_GUIDE: GuideConfig = {
   id: "portal/home",
-  withHeader: true,
   steps: [
     { target: "portal-apps", title: "앱 버튼", body: "내 권한으로 쓸 수 있는 앱만 보입니다. 누르면 그 앱으로 들어갑니다. 안 보이는 앱이 필요하면 관리자에게 권한을 요청하세요." },
     { target: "portal-notices", title: "공지사항", body: "나에게 온 공지입니다. 굵은 글씨는 아직 안 읽은 글이고, 누르면 본문이 열립니다." },
