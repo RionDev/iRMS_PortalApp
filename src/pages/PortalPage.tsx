@@ -187,7 +187,7 @@ export function PortalPage() {
             </a>
           ))}
         </div>
-        <div id="notices" style={{ display: "flex", flexDirection: "column", gap: "24px", width: "560px", maxWidth: "100%" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "24px", width: "560px", maxWidth: "100%" }}>
           <NoticeBoard kind={2} title="공지사항" />
           <NoticeBoard kind={1} title="업데이트" />
         </div>
