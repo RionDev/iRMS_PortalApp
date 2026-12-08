@@ -53,7 +53,7 @@ const apps: PortalApp[] = [
   },
   {
     title: "빌드",
-    description: "빌드 관리",
+    description: "연쇄 빌드 현황 · 의존 관계",
     href: "/build/",
     renderIcon: renderBoxedIcon(
       <>
