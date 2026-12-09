@@ -110,6 +110,18 @@ const apps: PortalApp[] = [
     ),
   },
   {
+    title: "문서 도서관",
+    description: "문서 올리기 · 태그로 찾기 · 바로 보기",
+    href: "/library/",
+    renderIcon: renderBoxedIcon(
+      <>
+        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+        <path d="M8 7h8" />
+        <path d="M8 11h6" />
+      </>,
+    ),
+  },
+  {
     title: "관리자 설정",
     description: "회원 조회 · 승인 · 관리",
     href: "/admin/",
